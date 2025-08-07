@@ -1,0 +1,38 @@
+generator client {
+    provider = "prisma-client-js"
+    binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
+    output = "/home/ubuntu/mcs_cleaning_website/app/node_modules/.prisma/client"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model ContactForm {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  createdAt DateTime @default(now())
+  status    String   @default("new")
+}
+
+model QuoteRequest {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String
+  phone        String?
+  serviceType  String
+  propertyType String?
+  frequency    String?
+  bedrooms     Int?
+  bathrooms    Int?
+  squareFootage String?
+  message      String?
+  estimatedPrice Float?
+  createdAt    DateTime @default(now())
+  status       String   @default("pending")
+}
